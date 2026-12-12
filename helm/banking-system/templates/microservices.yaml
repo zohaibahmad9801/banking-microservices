@@ -1,0 +1,52 @@
+{{- range $name, $svc := .Values.services }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+spec:
+  replicas: {{ $svc.replicas }}
+  selector:
+    matchLabels:
+      app: {{ $name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $name }}
+    spec:
+      containers:
+        - name: {{ $name }}
+          image: "{{ $.Values.dockerHubUser }}/{{ $name }}:{{ $.Values.imageTag }}"
+          imagePullPolicy: Always
+          ports:
+            - containerPort: {{ $svc.port }}
+          env:
+            - { name: DB_HOST, value: "mysql" }
+            - { name: DB_USERNAME, value: "root" }
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: banking-secrets, key: DB_PASSWORD }
+            - { name: REDIS_HOST, value: "redis" }
+            - { name: KAFKA_BOOTSTRAP_SERVERS, value: "kafka:9092" }
+            - { name: ACCOUNT_SERVICE_URL, value: "http://account-service:8081" }
+            - { name: TRANSACTION_SERVICE_URL, value: "http://transaction-service:8082" }
+            - { name: PAYMENT_SERVICE_URL, value: "http://payment-service:8083" }
+            - name: RAZORPAY_KEY_ID
+              valueFrom:
+                secretKeyRef: { name: banking-secrets, key: RAZORPAY_KEY_ID }
+            - name: RAZORPAY_KEY_SECRET
+              valueFrom:
+                secretKeyRef: { name: banking-secrets, key: RAZORPAY_KEY_SECRET }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+spec:
+  type: {{ $svc.serviceType }}
+  selector:
+    app: {{ $name }}
+  ports:
+    - port: {{ $svc.port }}
+      targetPort: {{ $svc.port }}
+{{- end }}

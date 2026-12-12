@@ -1,0 +1,33 @@
+dockerHubUser: zohaib9801
+imageTag: v1
+
+secrets:
+  dbPassword: "root"
+  razorpayKeyId: ""
+  razorpayKeySecret: ""
+
+services:
+  api-gateway:
+    port: 8080
+    replicas: 1
+    serviceType: LoadBalancer   # Exposes directly on localhost:8080 in Docker Desktop!
+  account-service:
+    port: 8081
+    replicas: 1
+    serviceType: ClusterIP
+  transaction-service:
+    port: 8082
+    replicas: 1
+    serviceType: ClusterIP
+  payment-service:
+    port: 8083
+    replicas: 1
+    serviceType: ClusterIP
+  fraud-detection-service:
+    port: 8084
+    replicas: 1
+    serviceType: ClusterIP
+  notification-service:
+    port: 8085
+    replicas: 1
+    serviceType: ClusterIP

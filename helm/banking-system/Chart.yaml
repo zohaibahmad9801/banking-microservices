@@ -1,0 +1,6 @@
+apiVersion: v2
+name: banking-system
+description: Helm chart for 6 Banking Microservices + MySQL, Redis & Kafka
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
