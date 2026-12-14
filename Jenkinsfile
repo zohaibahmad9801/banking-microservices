@@ -72,6 +72,15 @@ pipeline {
                 }
             }
         }
+
+        stage('6. Push Helm Chart to ChartMuseum') {
+            steps {
+                sh '''
+                    curl --fail --data-binary "@helm-packages/banking-system-${CHART_VERSION}.tgz" \
+                      http://host.docker.internal:8088/api/charts
+                '''
+            }
+        }
     }
 
     post {
@@ -79,7 +88,7 @@ pipeline {
             sh 'docker logout || true; helm registry logout registry-1.docker.io || true'
         }
         success {
-            echo "Done! Helm chart saved at: oci://registry-1.docker.io/${DOCKERHUB_USER}/banking-system:${CHART_VERSION}"
+            echo "Done! Helm chart saved to Docker Hub (oci://registry-1.docker.io/${DOCKERHUB_USER}/banking-system:${CHART_VERSION}) and ChartMuseum (http://localhost:8088)"
         }
         failure {
             echo "Pipeline failed! Check the failed stage logs above."
