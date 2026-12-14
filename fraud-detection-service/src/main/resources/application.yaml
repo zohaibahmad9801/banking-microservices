@@ -33,7 +33,7 @@ server:
 # Account Service URl for Feign Client
 account:
   service:
-    url: http://localhost:8081
+    url: ${ACCOUNT_SERVICE_URL:http://localhost:8081}
 
 fraud:
   max-transaction-per-minute: 5
