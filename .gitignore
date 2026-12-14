@@ -11,3 +11,11 @@ target/
 # Logs & local env secrets
 *.log
 .env
+
+# Local docs & test manifests
+documentation/
+k8s-test/
+
+# Local docs & test manifests
+documentation/
+k8s-test/
